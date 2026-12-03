@@ -263,7 +263,7 @@ For elections with *Question by question* results, each question has its own con
 
 The results panel shows a table per question with the number of votes and the percentage for each response option, plus the total for the question. For published elections, the dashboard refreshes the counts automatically every few seconds while the election is ongoing.
 
-In a multiple option question, percentages are calculated over the total number of selected options, not over the number of participants. This means that the percentages of the options in a question can add up to more than 100%.
+In a multiple option question, percentages are calculated over the total number of selected options, not over the number of participants. The percentages of the options in a question therefore add up to 100%, apart from rounding.
 
 The administration dashboard shows the counts to administrators regardless of whether the results have been made public. Participants only see the results that have been published according to the results availability mode.
 
