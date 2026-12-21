@@ -2,9 +2,9 @@
 
 == Understand the basics
 
-The Elections component allows an organization to run non-cryptographic elections inside a participatory space. An election is a voting process with a defined calendar, one or more questions with single or multiple response options, and a census that determines who is allowed to vote.
+The Elections component allows an organization to run elections inside a participatory space. An election is a voting process with a defined calendar, one or more questions with single or multiple response options, and a census that determines who is allowed to vote.
 
-image::elections/example01.png[Alt text]
+image::elections/example01.png[Example of an election page]
 
 Elections are useful for consultations, internal ballots, citizen polls, or any process where the organization needs to control who can participate and wants to publish the results. 
 
@@ -24,8 +24,6 @@ Elections differ from the xref:admin:components/surveys.adoc[Surveys] component 
 [cols="1,3", options="header"]
 |===
 | Concept | Description
-| Component
-| The Elections component is added to a participatory space. It contains the configuration shared by all its elections, such as the component name and announcements.
 | Election
 | A voting process with a title, description, start and end dates, results availability mode, questions, and a census.
 | Question
@@ -67,25 +65,28 @@ An election can be unpublished only while it is not ongoing. Moving an election 
 
 === Create an Elections component
 
-To create an Elections component, go to the participatory space where you want to add it and:
+To create an Elections component, go to the participatory space where you want to add it:
 
 . Click on *Components* in the secondary navigation menu.
 . Click the *Add component* button.
 . Select *Elections*.
 . Fill in the component form.
 
-You can update the configuration later by clicking the *Configure* icon in the components list.
+image::elections/component_election.png[Add Elections component button]
 
+You can update the configuration later by clicking the image:icons/action_configure.png[Configure icon] icon on the components list.
+
+image::elections/component.png[Add component: Elections form]
+
+.Add component: Election form
 [cols="1,1,3", options="header"]
 |===
 | Field | Type | Description
 | Name | Required | The title of this component. It is displayed to participants as the section name.
-| Order position | Optional | The order of the component in relation with the other components. A lower number means a higher priority.
 | Announcement | Optional | A general announcement visible on the component page.
 | Announcement (step settings) | Optional | An announcement visible during a specific phase, when the participatory space uses steps.
 |===
 
-The Elections component does not add other global settings. Options such as comments or endorsements are not part of this component.
 
 === Manage elections
 
@@ -93,6 +94,7 @@ The component administration page lists all the elections of the component with 
 
 Click *New election* to create an election. The actions menu of each election contains:
 
+.Actions
 [cols="1,2", options="header"]
 |===
 | Action | Description
@@ -110,13 +112,20 @@ Click *New election* to create an election. The actions menu of each election co
 
 === Create an election
 
-From the component administration page, click *New election*. The creation process is organized in four tabs:
+From the component administration page, click *New election*.
+
+image::elections/manage_elections.png[Manage elections table]
+
+The creation process is organized in four tabs:
 
 . *Main*: basic information and calendar.
 . *Questions*: the questions and response options.
 . *Census*: the people allowed to vote.
 . *Dashboard*: a summary of the election and the publication controls.
 
+image::elections/new_election_main.png[New election form]
+
+.New election form
 [cols="1,1,3", options="header"]
 |===
 | Field | Type | Description
@@ -160,6 +169,8 @@ An election can be edited while it has not started and, for unpublished election
 
 The *Questions* tab allows administrators to add, edit, reorder, and delete questions. At least one question is required.
 
+image::elections/new_election_questions.png[Questions tab in the election configuration]
+
 [cols="1,1,3", options="header"]
 |===
 | Field | Type | Description
@@ -179,6 +190,8 @@ In elections with question-by-question results, voting is disabled for every que
 The census defines who can vote. Open the *Census* tab and choose a census type from the selector. The page reloads with the form for the selected type. Save the form to persist the census type and its settings. An election needs a census before it can be published.
 
 ==== Unregistered participants with tokens (fixed census)
+
+image::elections/new_election_census_unregistered.png[Census configuration for unregistered participants with tokens]
 
 This census is intended for people who do not have an account on the platform. The administrator uploads a CSV file with two columns: an email address and a token.
 
@@ -201,6 +214,8 @@ To replace an existing census, check *Remove all current census data* first and 
 
 ==== Registered participants (dynamic census)
 
+image::elections/new_election_census_registered.png[Census configuration for registered participants]
+
 This census is intended for participants with an account on the platform. It is dynamic: it is calculated from the current users of the organization, so it can grow or shrink while the election is configured.
 
 The administrator can optionally require one or more authorization handlers. When authorizations are selected:
@@ -220,6 +235,8 @@ Census types are implemented as manifests. A module can register a new type by d
 === Publish an election
 
 Before publishing, review the *Dashboard* tab. It shows the main information, the questions, and a census summary with a preview of the people included.
+
+image::elections/new_election_dashboard.png[Election dashboard before publishing]
 
 The *Publish* action is available when:
 
@@ -275,14 +292,17 @@ The public component page lists the published elections of the component. The li
 
 Each card shows the election status and its progress during the voting period. Unpublished and deleted elections are not listed. Administrators can preview an unpublished election from the administration panel.
 
+image::elections/browse_elections.png[Elections list in the participant interface]
+
 === Open an election
 
 The election page shows the title, description, attached images, and reference. Once the election has started, it also displays the voting dates. It lists the questions and their response options, and, when results are available, a results section is displayed below the questions.
 
+image::elections/open_election.png[Election page in the participant interface]
+
 The action available in the sidebar depends on the election state:
 
 * *Vote*: the election is ongoing.
-* *Edit vote*: the election is ongoing and the participant has already voted.
 * *Check if I can vote*: the election is scheduled and the census check has been enabled.
 
 If the participant has already voted, the page also displays a notice explaining that they can vote again and that only the last vote will be counted.
@@ -290,6 +310,8 @@ If the participant has already voted, the page also displays a notice explaining
 === Check the census before the election starts
 
 When the administrator enables the census check for a scheduled election, participants can verify their eligibility before voting starts. The button is displayed only when the election is published, scheduled, the census is ready, and the option is enabled.
+
+image::elections/check_census.png[Census check page before the election starts]
 
 The verification method depends on the census:
 
@@ -335,98 +357,9 @@ Results are displayed on the election page according to the results availability
 
 For each question, participants see the response options with the number of votes, the percentage, and the total number of selected options. Results are read-only.
 
-== Permissions
+== Examples
 
-The component uses the standard Decidim permission system. The main public permissions are:
+Some examples of where this component is used:
 
-[cols="1,1,3", options="header"]
-|===
-| Action | Subject | Condition
-| Read | Election | The election is published.
-| Create | Vote | The election is published and ongoing.
-| Create, read | Census check | The census is ready and either the election is scheduled with the census check enabled, or the election is unpublished and the user is an administrator.
-|===
-
-The main administration permissions are:
-
-[cols="1,1,3", options="header"]
-|===
-| Action | Subject | Condition
-| Create, read | Election | Always allowed for administrators.
-| Update | Election | The election exists.
-| Publish | Election | The election has at least one question, the census is ready, and the election is not published.
-| Unpublish | Election | The election is published and not ongoing.
-| Dashboard | Election | The census is ready.
-| Update, reorder | Election question | The election is editable.
-| Update status | Election question | The election is published and has questions.
-| Edit, update | Census | The election is editable.
-| Manage trash, restore, soft delete | Election | Standard trash management permissions.
-|===
-
-[NOTE]
-====
-The permissions define which actions are available. Some actions have additional validations in the forms and commands. For example, the interface only allows editing an election while it is editable, and only allows enabling voting for a question while the election is ongoing.
-====
-
-== How it works
-
-This section summarizes the behavior that is relevant for administrators and integrators.
-
-=== Data model
-
-[cols="1,2", options="header"]
-|===
-| Model | Main data
-| `Decidim::Elections::Election`
-| Component, translated title and description, start and end times, results availability, census manifest and settings, publication dates, results publication date, votes counter, census check flag, reference, and soft deletion timestamp.
-| `Decidim::Elections::Question`
-| Election, translated statement and description, question type, position, maximum number of choices, voting enabled date, results publication date, and vote counters.
-| `Decidim::Elections::ResponseOption`
-| Question, translated statement, and votes counter.
-| `Decidim::Elections::Vote`
-| Question, response option, and voter identifier.
-| `Decidim::Elections::Voter`
-| Election and a JSON data payload used by fixed censuses.
-|===
-
-Elections are traceable, loggable, reportable, searchable, and can have attachments. Publishing and unpublishing an election updates its search index.
-
-=== Census validation
-
-A census manifest provides the logic to:
-
-* Validate whether a participant belongs to the census.
-* Generate a stable voter identifier.
-* Report whether the census is ready and how many people it contains.
-* List a preview of the census.
-* Optionally render an administration form and a participant authentication form.
-
-For the token census, the voter identifier is derived from the matching voter record. For the registered participants census, it is derived from the participant's global identifier. Custom census types can define their own identifier generator.
-
-=== Vote integrity
-
-The vote flow keeps the answers in the session until they are cast. When a vote is cast, the server:
-
-. Verifies that the election is ongoing.
-. Verifies that the voter identifier is present.
-. For standard elections, verifies that all questions have an answer.
-. Validates that each selected response option belongs to its question.
-. Enforces the maximum number of choices.
-. Replaces the voter's previous votes for the affected questions inside a transaction and a question-level lock.
-
-The database enforces a uniqueness constraint on the combination of question, voter identifier, and response option. A voter cannot have duplicate records for the same option, but can have several records for the same question when the question allows multiple choices. Vote records cannot be deleted unless the election is ongoing.
-
-The election votes counter is recalculated after each vote save. Question and response option counters are maintained by counter caches.
-
-=== Results calculation
-
-For each response option, the percentage is calculated as:
-
-[source,text]
-----
-option votes / total selected options in the question * 100
-----
-
-The total for a question is the sum of the votes of all its response options. In multiple option questions this is not the number of participants, because one participant can select more than one option.
-
-The public results page and the administration dashboard refresh their data periodically by requesting a JSON representation of the election. The public representation includes result data only for the questions whose results have been published, except for administrators, who receive all the counts. Questions without published results are still listed, but without vote counts or percentages.
+* https://participa.rosasensat.org/ca/assemblies/ago2026/f/3799/elections/5[Votacions de l'AGO 2026]
+* https://meta.decidim.org/en/assemblies/general-assembly-association/f/2017/elections/6[General Assembly Decidim Fest 2026 - Internal Regulations]
