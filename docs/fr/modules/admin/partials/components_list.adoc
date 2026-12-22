@@ -4,6 +4,7 @@ La plateforme contient actuellement les fonctionnalités officielles suivantes :
 * xref:admin:components/blog.adoc[*Actualité*] : permet aux admins de publier des articles et des actualités.
 * xref:admin:components/budgets.adoc[*Budgets*] : permet aux participant·e·x·s de voter pour un projet avec une somme prédéfinie, pour un budget participatif, par exemple.
 * xref:admin:components/debates.adoc[*Débats*] : permet aux participant·e·x·s d'avoir des débats.
+* xref:admin:components/elections.adoc[*Elections*]: allows administrators to run non-cryptographic elections with census-based access control.
 * xref:admin:components/meetings.adoc[*Rencontres*] : en personne ou en ligne, réunions, agenda, procès verbal, etc.
 * xref:admin:components/pages.adoc[*Page*] : pages statiques avec support multilingue.
 * xref:admin:components/proposals.adoc[*Propositions*] : contributions postées par les participant·e·x·s.
