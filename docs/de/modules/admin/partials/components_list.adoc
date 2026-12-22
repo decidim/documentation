@@ -5,6 +5,7 @@ Die Plattform verfügt derzeit über die folgenden offiziellen Komponenten:
 * xref:admin:components/budgets.adoc[*Budgets*]: ermöglicht es Teilnehmenden, für Projekte mit vordefinierten Beträgen abzustimmen, zum Beispiel für ein
 partizipatives Budget.
 * xref:admin:components/debates.adoc[*Debates*]: erlaubt den Teilnehmern Debatten zu führen.
+* xref:admin:components/elections.adoc[*Elections*]: allows administrators to run non-cryptographic elections with census-based access control.
 * xref:admin:components/meetings.adoc[*Meetings*]: persönliche oder Online-Zusammenkünfte, Traktandenliste, Protokolle usw.
 * xref:admin:components/pages.adoc[*Page*]: statische Seiten mit mehrsprachiger Unterstützung.
 * xref:admin:components/proposals.adoc[*Proposals*]: von Teilnehmenden eingereichte Beiträge.
