@@ -57,10 +57,6 @@ The *surveys* component can be used to design and publish surveys and to display
 * *Survey configuration tool*: allows administrators to create questions and answers (open, test types, multiple selection etc.) and launch the survey, as well as download the responses in CSV format.
 * *Survey interface for participants*: allows participants to respond to survey questions.
 
-== Sortitions
-
-The *sortition* component allows to select a number of proposals (e.g. candidates for a jury) with random, yet reproducible, procedures that guarantees non-biased and uniform distributions. 
-
 == Informative pages
 
 The *pages* component is used to create informative pages with rich text formatting, embedded pictures and videos. 

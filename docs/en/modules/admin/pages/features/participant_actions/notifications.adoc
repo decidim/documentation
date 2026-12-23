@@ -130,7 +130,6 @@ NOTE: Affected users depend on the notification context. For instance, it could 
 | An amendment has been accepted                                                        | Amendmentsfootnote:amendments[]                            | ✅             | ✅        | ❌
 | An amendment has been created                                                         | Amendmentsfootnote:amendments[]                            | ✅             | ✅        | ❌
 | An amendment has been promoted                                                        | Amendmentsfootnote:amendments[]                            | ✅             | ✅        | ❌
-| A sortition has been created                                                          | Sortitions                                                 | ❌             | ✅        | ❌
 | A survey has been opened                                                              | Surveys                                                    | ❌             | ✅        | ❌
 | A survey has been closed                                                              | Surveys                                                    | ❌             | ✅        | ❌
 |============================================================================================================================================================================
